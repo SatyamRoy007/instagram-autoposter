@@ -112,3 +112,12 @@
 [2026-12-08 17:19:03 IST] Caption preview: Learn anything 3x faster with the Feynman study technique—the active recall method top students use for exams.  Stop rereading notes. Use th...
 [2026-12-08 17:19:03 IST] -------------------------------------------------------
 [2026-12-08 17:19:03 IST] [DRY RUN] Rendered all visuals and verified batch without publishing.
+[2026-12-08 17:50:22 IST] ====================================================================
+[2026-12-08 17:50:22 IST] Starting Instagram Batch: 1 post(s) | Slot: Slot 5 (05:30 PM) | Day 1
+[2026-12-08 17:50:23 IST] -------------------------------------------------------
+[2026-12-08 17:50:23 IST] [Educational Carousels] ID=ig_d001_s5 | Type=CAROUSEL | Slides=8
+[2026-12-08 17:50:23 IST] Topic: Learn Anything 3x Faster With Feynman
+[2026-12-08 17:50:23 IST] Files: ig_d001_s5_slide_1.png, ig_d001_s5_slide_2.png, ig_d001_s5_slide_3.png, ig_d001_s5_slide_4.png, ig_d001_s5_slide_5.png, ig_d001_s5_slide_6.png, ig_d001_s5_slide_7.png, ig_d001_s5_slide_8.png
+[2026-12-08 17:50:23 IST] Caption preview: Learn anything 3x faster with the Feynman study technique—the active recall method top students use for exams.  Stop rereading notes. Use th...
+[2026-12-08 17:50:27 IST] Publishing ig_d001_s5 (CAROUSEL) via cloudflared...
+[2026-12-08 17:51:28 IST] Published live to Instagram! Media ID: 18046758032844140
