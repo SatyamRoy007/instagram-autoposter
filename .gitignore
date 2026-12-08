@@ -1,0 +1,5 @@
+credentials.json
+images/*.png
+__pycache__/
+*.pyc
+.DS_Store

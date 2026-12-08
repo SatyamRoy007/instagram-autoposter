@@ -1,0 +1,74 @@
+name: Instagram 24/7 Cloud Auto-Poster (@ideleo007)
+
+on:
+  schedule:
+    # 8 staggered daily posts in IST (UTC+5:30):
+    # Slot 1: 09:00 AM IST -> 03:30 UTC (Educational Carousel)
+    - cron: '30 3 * * *'
+    # Slot 2: 11:00 AM IST -> 05:30 UTC (Quotes & Motivation)
+    - cron: '30 5 * * *'
+    # Slot 3: 01:00 PM IST -> 07:30 UTC (Memes & Relatable Humor)
+    - cron: '30 7 * * *'
+    # Slot 4: 03:00 PM IST -> 09:30 UTC (Fashion, Travel & Aesthetic)
+    - cron: '30 9 * * *'
+    # Slot 5: 05:30 PM IST -> 12:00 UTC (Educational Carousel)
+    - cron: '0 12 * * *'
+    # Slot 6: 07:00 PM IST -> 13:30 UTC (Quotes & Motivation)
+    - cron: '30 13 * * *'
+    # Slot 7: 08:30 PM IST -> 15:00 UTC (Memes & Relatable Humor)
+    - cron: '0 15 * * *'
+    # Slot 8: 10:00 PM IST -> 16:30 UTC (Fashion, Travel & Aesthetic)
+    - cron: '30 16 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Optional slot override (1-8)"
+        required: false
+        default: ""
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies & fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core fonts-liberation
+          pip install -r requirements.txt
+
+      - name: Install cloudflared for temporary public image hosting
+        run: |
+          curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o /tmp/cloudflared
+          chmod +x /tmp/cloudflared
+          sudo mv /tmp/cloudflared /usr/local/bin/cloudflared
+
+      - name: Publish Scheduled Instagram Post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_HANDLE: ${{ secrets.IG_HANDLE }}
+        run: |
+          if [ -n "${{ github.event.inputs.slot }}" ]; then
+            python publish_to_instagram.py --slot "${{ github.event.inputs.slot }}"
+          else
+            python publish_to_instagram.py
+          fi
+
+      - name: Clean generated images & commit updated history
+        run: |
+          rm -f images/*.png
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add published_history.json posting_log.txt
+          git diff-index --quiet HEAD || (git commit -m "Auto-published scheduled Instagram post [skip ci]" && git pull --rebase origin main && git push origin main)

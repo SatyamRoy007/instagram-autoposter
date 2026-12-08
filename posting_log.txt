@@ -1,0 +1,114 @@
+[2026-12-08 14:52:56] ====================================================================
+[2026-12-08 14:52:56] Starting Instagram Batch: 4 post(s) | Slot: Morning (09:00 AM) | Day 1
+[2026-12-08 14:52:56] -------------------------------------------------------
+[2026-12-08 14:52:56] [Educational Carousels] ID=ig_d001_m_carousel | Type=CAROUSEL | Slides=6
+[2026-12-08 14:52:56] Topic: 5 Money Mistakes Silently Keeping You Broke in Your 20s
+[2026-12-08 14:52:56] Files: ig_d001_m_carousel_slide_1.png, ig_d001_m_carousel_slide_2.png, ig_d001_m_carousel_slide_3.png, ig_d001_m_carousel_slide_4.png, ig_d001_m_carousel_slide_5.png, ig_d001_m_carousel_slide_6.png
+[2026-12-08 14:52:56] Caption preview: 5 Money Mistakes Silently Keeping You Broke in Your 20s  Save this before your next paycheck hits.  • Lifestyle Creep: Every raise goes stra...
+[2026-12-08 14:52:56] -------------------------------------------------------
+[2026-12-08 14:52:56] [Quotes & Motivation] ID=ig_d001_m_quote | Type=IMAGE | Slides=1
+[2026-12-08 14:52:56] Topic: Mindset: You don't need to feel ready to start. Readiness is built ...
+[2026-12-08 14:52:56] Files: ig_d001_m_quote.png
+[2026-12-08 14:52:56] Caption preview: "You don't need to feel ready to start. Readiness is built inside the reps you take while scared."  Action creates clarity. Waiting only fee...
+[2026-12-08 14:52:56] -------------------------------------------------------
+[2026-12-08 14:52:56] [Memes & Relatable Humor] ID=ig_d001_m_meme | Type=IMAGE | Slides=1
+[2026-12-08 14:52:56] Topic: Work Life: My brain during a 45-minute meeting that could've been a
+[2026-12-08 14:52:56] Files: ig_d001_m_meme.png
+[2026-12-08 14:52:56] Caption preview: Every single morning sync could be a quick DM. Tag your work bestie.  Tag someone who relates 😂👇  #WorkMemes #CorporateHumor #OfficeLife #Re...
+[2026-12-08 14:52:56] -------------------------------------------------------
+[2026-12-08 14:52:56] [Fashion, Travel & Aesthetic] ID=ig_d001_m_aesthetic | Type=IMAGE | Slides=1
+[2026-12-08 14:52:56] Topic: Effortless Linen & Espresso Neutrals
+[2026-12-08 14:52:56] Files: ig_d001_m_aesthetic.png
+[2026-12-08 14:52:56] Caption preview: Effortless Linen & Espresso Neutrals  Quiet neutral tones never miss. Save this monochrome linen look for warm coffee mornings.  Palette: Re...
+[2026-12-08 14:52:56] -------------------------------------------------------
+[2026-12-08 14:52:56] [DRY RUN] Rendered all visuals and verified batch without publishing.
+[2026-12-08 14:52:57] ====================================================================
+[2026-12-08 14:52:57] Starting Instagram Batch: 4 post(s) | Slot: Evening (05:30 PM) | Day 1
+[2026-12-08 14:52:57] -------------------------------------------------------
+[2026-12-08 14:52:57] [Educational Carousels] ID=ig_d001_e_carousel | Type=CAROUSEL | Slides=6
+[2026-12-08 14:52:57] Topic: The Feynman Technique: Learn Anything 3x Faster
+[2026-12-08 14:52:57] Files: ig_d001_e_carousel_slide_1.png, ig_d001_e_carousel_slide_2.png, ig_d001_e_carousel_slide_3.png, ig_d001_e_carousel_slide_4.png, ig_d001_e_carousel_slide_5.png, ig_d001_e_carousel_slide_6.png
+[2026-12-08 14:52:57] Caption preview: The Feynman Technique: Learn Anything 3x Faster  Stop rereading your notes. Do this 4-step method instead.  • 1. Pick One Concept: Write the...
+[2026-12-08 14:52:57] -------------------------------------------------------
+[2026-12-08 14:52:57] [Quotes & Motivation] ID=ig_d001_e_quote | Type=IMAGE | Slides=1
+[2026-12-08 14:52:57] Topic: Motivation: Quietly build the life you talked about two years ago. Let...
+[2026-12-08 14:52:57] Files: ig_d001_e_quote.png
+[2026-12-08 14:52:57] Caption preview: "Quietly build the life you talked about two years ago. Let your consistency make the noise."  Small daily promises kept to yourself compoun...
+[2026-12-08 14:52:57] -------------------------------------------------------
+[2026-12-08 14:52:57] [Memes & Relatable Humor] ID=ig_d001_e_meme | Type=IMAGE | Slides=1
+[2026-12-08 14:52:57] Topic: College & Exams: ME AT 10 PM vs ME AT 8:42 AM
+[2026-12-08 14:52:57] Files: ig_d001_e_meme.png
+[2026-12-08 14:52:57] Caption preview: 5 AM me and 8 AM me are two completely different strangers.  Tag someone who relates 😂👇  #CollegeMemes #ExamSeason #StudentHumor #Procrastin...
+[2026-12-08 14:52:57] -------------------------------------------------------
+[2026-12-08 14:52:57] [Fashion, Travel & Aesthetic] ID=ig_d001_e_aesthetic | Type=IMAGE | Slides=1
+[2026-12-08 14:52:57] Topic: 6:30 AM Lantern Alleys Before the Crowds
+[2026-12-08 14:52:57] Files: ig_d001_e_aesthetic.png
+[2026-12-08 14:52:57] Caption preview: 6:30 AM Lantern Alleys Before the Crowds  Early mornings turn famous streets into quiet cinema. Save Kyoto 6:30 AM to your bucket list.  Pal...
+[2026-12-08 14:52:57] -------------------------------------------------------
+[2026-12-08 14:52:57] [DRY RUN] Rendered all visuals and verified batch without publishing.
+[2026-12-08 16:53:29] ====================================================================
+[2026-12-08 16:53:29] Starting Instagram Batch: 4 post(s) | Slot: Morning (09:00 AM) | Day 1
+[2026-12-08 16:53:29] -------------------------------------------------------
+[2026-12-08 16:53:29] [Educational Carousels] ID=ig_d001_m_carousel | Type=CAROUSEL | Slides=8
+[2026-12-08 16:53:29] Topic: 5 Money Mistakes Broke 20-Somethings Make
+[2026-12-08 16:53:29] Files: ig_d001_m_carousel_slide_1.png, ig_d001_m_carousel_slide_2.png, ig_d001_m_carousel_slide_3.png, ig_d001_m_carousel_slide_4.png, ig_d001_m_carousel_slide_5.png, ig_d001_m_carousel_slide_6.png, ig_d001_m_carousel_slide_7.png, ig_d001_m_carousel_slide_8.png
+[2026-12-08 16:53:29] Caption preview: 5 money mistakes keeping 20-somethings broke—and how to fix your personal finance habits before payday.  Save this before your next salary h...
+[2026-12-08 16:53:29] -------------------------------------------------------
+[2026-12-08 16:53:29] [Quotes & Motivation] ID=ig_d001_m_quote | Type=IMAGE | Slides=1
+[2026-12-08 16:53:29] Topic: Mindset: You don't need to feel ready to start. Readiness is built ...
+[2026-12-08 16:53:29] Files: ig_d001_m_quote.png
+[2026-12-08 16:53:29] Caption preview: Motivational mindset quote on starting before you feel ready—save this daily reminder for self growth.  "You don't need to feel ready to sta...
+[2026-12-08 16:53:29] -------------------------------------------------------
+[2026-12-08 16:53:29] [Memes & Relatable Humor] ID=ig_d001_m_meme | Type=IMAGE | Slides=1
+[2026-12-08 16:53:29] Topic: Work Life: My brain during a 45-minute meeting that could've been a
+[2026-12-08 16:53:29] Files: ig_d001_m_meme.png
+[2026-12-08 16:53:29] Caption preview: Relatable work meme about pointless 45-minute meetings that should have been a 2-line message.  Every single morning sync could be a quick D...
+[2026-12-08 16:53:29] -------------------------------------------------------
+[2026-12-08 16:53:29] [Fashion, Travel & Aesthetic] ID=ig_d001_m_aesthetic | Type=IMAGE | Slides=1
+[2026-12-08 16:53:29] Topic: Effortless Linen & Espresso Neutrals
+[2026-12-08 16:53:29] Files: ig_d001_m_aesthetic.png
+[2026-12-08 16:53:29] Caption preview: Minimalist outfit idea with linen and espresso neutrals—a clean capsule wardrobe look for coffee runs.  Quiet neutral tones never miss. Save...
+[2026-12-08 16:53:29] -------------------------------------------------------
+[2026-12-08 16:53:29] [DRY RUN] Rendered all visuals and verified batch without publishing.
+[2026-12-08 16:53:30] ====================================================================
+[2026-12-08 16:53:30] Starting Instagram Batch: 4 post(s) | Slot: Evening (05:30 PM) | Day 1
+[2026-12-08 16:53:30] -------------------------------------------------------
+[2026-12-08 16:53:30] [Educational Carousels] ID=ig_d001_e_carousel | Type=CAROUSEL | Slides=8
+[2026-12-08 16:53:30] Topic: Learn Anything 3x Faster With Feynman
+[2026-12-08 16:53:30] Files: ig_d001_e_carousel_slide_1.png, ig_d001_e_carousel_slide_2.png, ig_d001_e_carousel_slide_3.png, ig_d001_e_carousel_slide_4.png, ig_d001_e_carousel_slide_5.png, ig_d001_e_carousel_slide_6.png, ig_d001_e_carousel_slide_7.png, ig_d001_e_carousel_slide_8.png
+[2026-12-08 16:53:30] Caption preview: Learn anything 3x faster with the Feynman study technique—the active recall method top students use for exams.  Stop rereading notes. Use th...
+[2026-12-08 16:53:30] -------------------------------------------------------
+[2026-12-08 16:53:30] [Quotes & Motivation] ID=ig_d001_e_quote | Type=IMAGE | Slides=1
+[2026-12-08 16:53:30] Topic: Motivation: Quietly build the life you talked about two years ago. Let...
+[2026-12-08 16:53:30] Files: ig_d001_e_quote.png
+[2026-12-08 16:53:30] Caption preview: Quiet consistency motivational quote—stay focused on your goals and let your habits speak.  "Quietly build the life you talked about two yea...
+[2026-12-08 16:53:30] -------------------------------------------------------
+[2026-12-08 16:53:30] [Memes & Relatable Humor] ID=ig_d001_e_meme | Type=IMAGE | Slides=1
+[2026-12-08 16:53:30] Topic: College & Exams: ME AT 10 PM vs ME AT 8:42 AM
+[2026-12-08 16:53:30] Files: ig_d001_e_meme.png
+[2026-12-08 16:53:30] Caption preview: Relatable college and exam meme about 5 AM study plans versus 8 AM reality.  5 AM me and 8 AM me are two completely different strangers. Sen...
+[2026-12-08 16:53:30] -------------------------------------------------------
+[2026-12-08 16:53:30] [Fashion, Travel & Aesthetic] ID=ig_d001_e_aesthetic | Type=IMAGE | Slides=1
+[2026-12-08 16:53:30] Topic: 6:30 AM Lantern Alleys Before Crowds
+[2026-12-08 16:53:30] Files: ig_d001_e_aesthetic.png
+[2026-12-08 16:53:30] Caption preview: Kyoto Japan travel aesthetic at 6:30 AM—early morning photography tips and bucket list spot.  Early mornings turn famous streets into quiet ...
+[2026-12-08 16:53:30] -------------------------------------------------------
+[2026-12-08 16:53:30] [DRY RUN] Rendered all visuals and verified batch without publishing.
+[2026-12-08 17:19:02 IST] ====================================================================
+[2026-12-08 17:19:02 IST] Starting Instagram Batch: 1 post(s) | Slot: Slot 1 (09:00 AM) | Day 1
+[2026-12-08 17:19:02 IST] -------------------------------------------------------
+[2026-12-08 17:19:02 IST] [Educational Carousels] ID=ig_d001_s1 | Type=CAROUSEL | Slides=8
+[2026-12-08 17:19:02 IST] Topic: 5 Money Mistakes Broke 20-Somethings Make
+[2026-12-08 17:19:02 IST] Files: ig_d001_s1_slide_1.png, ig_d001_s1_slide_2.png, ig_d001_s1_slide_3.png, ig_d001_s1_slide_4.png, ig_d001_s1_slide_5.png, ig_d001_s1_slide_6.png, ig_d001_s1_slide_7.png, ig_d001_s1_slide_8.png
+[2026-12-08 17:19:02 IST] Caption preview: 5 money mistakes keeping 20-somethings broke—and how to fix your personal finance habits before payday.  Save this before your next salary h...
+[2026-12-08 17:19:02 IST] -------------------------------------------------------
+[2026-12-08 17:19:02 IST] [DRY RUN] Rendered all visuals and verified batch without publishing.
+[2026-12-08 17:19:03 IST] ====================================================================
+[2026-12-08 17:19:03 IST] Starting Instagram Batch: 1 post(s) | Slot: Slot 5 (05:30 PM) | Day 1
+[2026-12-08 17:19:03 IST] -------------------------------------------------------
+[2026-12-08 17:19:03 IST] [Educational Carousels] ID=ig_d001_s5 | Type=CAROUSEL | Slides=8
+[2026-12-08 17:19:03 IST] Topic: Learn Anything 3x Faster With Feynman
+[2026-12-08 17:19:03 IST] Files: ig_d001_s5_slide_1.png, ig_d001_s5_slide_2.png, ig_d001_s5_slide_3.png, ig_d001_s5_slide_4.png, ig_d001_s5_slide_5.png, ig_d001_s5_slide_6.png, ig_d001_s5_slide_7.png, ig_d001_s5_slide_8.png
+[2026-12-08 17:19:03 IST] Caption preview: Learn anything 3x faster with the Feynman study technique—the active recall method top students use for exams.  Stop rereading notes. Use th...
+[2026-12-08 17:19:03 IST] -------------------------------------------------------
+[2026-12-08 17:19:03 IST] [DRY RUN] Rendered all visuals and verified batch without publishing.
