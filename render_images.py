@@ -463,6 +463,64 @@ def apply_consistent_warm_film_grade(photo: Image.Image) -> Image.Image:
 
 
 def find_local_aesthetic_photo(post: dict) -> str | None:
+    rd = post.get("render_data", {})
+    edition = rd.get("edition", 1)
+
+    # 1. Exact curated photo for this item (primary edition)
+    rel_photo = rd.get("photo_file")
+    if rel_photo and edition == 1:
+        abs_p = os.path.join(DIR, rel_photo)
+        if os.path.exists(abs_p):
+            return abs_p
+
+    # 2. For repeat editions of travel items with a wiki_query, fetch a fresh Wikimedia photo
+    wiki_q = rd.get("wiki_query")
+    if wiki_q and edition > 1:
+        try:
+            import requests
+            cache_path = os.path.join(ASSETS_PHOTOS_DIR, f"wiki_{post['id']}.jpg")
+            if os.path.exists(cache_path):
+                return cache_path
+            r = requests.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params={
+                    "action": "query",
+                    "generator": "search",
+                    "gsrsearch": f"{wiki_q} filetype:bitmap",
+                    "gsrnamespace": 6,
+                    "gsrlimit": 10,
+                    "prop": "imageinfo",
+                    "iiprop": "url|mime",
+                    "iiurlwidth": 1080,
+                    "format": "json",
+                },
+                headers={"User-Agent": "iDeLeoPoster/1.0 (https://github.com/SatyamRoy007/instagram-autoposter)"},
+                timeout=12,
+            )
+            if r.ok:
+                pages = list((r.json().get("query", {}).get("pages", {}) or {}).values())
+                valid = [
+                    p.get("imageinfo", [{}])[0].get("thumburl") or p.get("imageinfo", [{}])[0].get("url")
+                    for p in pages
+                    if p.get("imageinfo", [{}])[0].get("mime", "").startswith("image/")
+                ]
+                valid = [u for u in valid if u]
+                if valid:
+                    pick = valid[(edition - 1) % len(valid)]
+                    img_r = requests.get(pick, headers={"User-Agent": "iDeLeoPoster/1.0"}, timeout=15)
+                    if img_r.ok:
+                        with open(cache_path, "wb") as f:
+                            f.write(img_r.content)
+                        return cache_path
+        except Exception:
+            pass
+
+    # 3. Fallback to curated photo_file (with edition-based crop/filter framing)
+    if rel_photo:
+        abs_p = os.path.join(DIR, rel_photo)
+        if os.path.exists(abs_p):
+            return abs_p
+
     sub_slug = post["subtopic"].lower().replace(" ", "_")
     candidate_dirs = [
         os.path.join(ASSETS_PHOTOS_DIR, sub_slug),
@@ -489,23 +547,62 @@ def render_aesthetic(post: dict, handle: str = DEFAULT_HANDLE) -> list[str]:
     serif = fonts_serif()
     sans = fonts_sans()
     f_meta = load_font(sans["bold"], 22)
-    f_title = load_font(serif["bold"], 54)
-    f_sub = load_font(sans["reg"], 30)
-    f_chip = load_font(sans["bold"], 22)
+    f_title = load_font(serif["bold"], 50)
+    f_sub = load_font(sans["reg"], 28)
+    f_chip = load_font(sans["bold"], 21)
 
     w, h = 1080, 1350
+    edition = rd.get("edition", 1)
     photo_path = find_local_aesthetic_photo(post)
 
     if photo_path:
-        # Cohesive graded real photo with editorial gallery border
-        graded = apply_consistent_warm_film_grade(Image.open(photo_path))
-        img = Image.new("RGB", (w, h), c_light)
-        framed = graded.resize((w - 120, 960), Image.Resampling.LANCZOS)
-        img.paste(framed, (60, 110))
-        draw = ImageDraw.Draw(img)
-        draw.text((60, 58), rd["location_or_tag"], font=f_meta, fill=c_warm)
-        y_t = draw_wrapped_text(draw, (60, 1100), rd["title"], load_font(serif["bold"], 40), c_dark, w - 120, line_spacing=8)
-        draw.text((60, min(y_t + 12, 1265)), f"{handle}  •  COHESIVE FILM EDIT", font=f_meta, fill=c_warm)
+        raw_img = Image.open(photo_path)
+        graded = apply_consistent_warm_film_grade(raw_img)
+
+        # Alternate framing across editions for feed variety while keeping 1 cohesive warm grade
+        layout_mode = (post["day_number"] + edition) % 2
+        if layout_mode == 0:
+            # Full-bleed 4:5 editorial magazine overlay with dark gradient scrim at bottom
+            img = graded.convert("RGBA")
+            scrim = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            sdraw = ImageDraw.Draw(scrim)
+            for y in range(780, h):
+                alpha = int(205 * ((y - 780) / (h - 780)) ** 1.15)
+                sdraw.line([(0, y), (w, y)], fill=(18, 14, 12, alpha))
+            # Subtle top gradient for metadata legibility
+            for y in range(0, 150):
+                alpha = int(125 * (1 - y / 150))
+                sdraw.line([(0, y), (w, y)], fill=(18, 14, 12, alpha))
+            img = Image.alpha_composite(img, scrim).convert("RGB")
+            draw = ImageDraw.Draw(img)
+
+            draw.text((64, 54), rd["location_or_tag"], font=f_meta, fill=(248, 244, 236))
+            hb = draw.textbbox((0, 0), handle, font=f_meta)
+            draw.text((w - 64 - (hb[2] - hb[0]), 54), handle, font=f_meta, fill=(248, 244, 236))
+
+            y_end = draw_wrapped_text(draw, (64, 1020), rd["title"], f_title, (252, 249, 243), w - 128, line_spacing=10)
+            draw_wrapped_text(draw, (64, min(y_end + 14, 1210)), rd["subtitle"], load_font(sans["reg"], 26), (228, 220, 208), w - 128, line_spacing=8)
+        else:
+            # Clean gallery mat frame showcasing the full real photograph + palette swatches
+            img = Image.new("RGB", (w, h), c_light)
+            framed = graded.resize((w - 108, 970), Image.Resampling.LANCZOS)
+            mask = Image.new("L", (w - 108, 970), 0)
+            ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 108, 970], radius=22, fill=255)
+            img.paste(framed, (54, 102), mask)
+            draw = ImageDraw.Draw(img)
+
+            draw.text((56, 52), rd["location_or_tag"], font=f_meta, fill=c_warm)
+            hb = draw.textbbox((0, 0), handle, font=f_meta)
+            draw.text((w - 56 - (hb[2] - hb[0]), 52), handle, font=f_meta, fill=c_dark)
+
+            # Swatches row right under photo
+            sx = 56
+            for hex_c in palette_hex:
+                draw.rounded_rectangle([sx, 1094, sx + 42, 1130], radius=10, fill=hex_to_rgb(hex_c), outline=c_dark, width=1)
+                sx += 54
+
+            draw_wrapped_text(draw, (56, 1152), rd["title"], load_font(serif["bold"], 40), c_dark, w - 112, line_spacing=8)
+            draw.text((56, 1272), f"{' • '.join(rd.get('notes', []))}   |   {handle}", font=f_meta, fill=c_warm)
     else:
         # Layered Minimalist Editorial Visual / Moodboard
         img = make_vertical_gradient((w, h), c_light, c_mid)

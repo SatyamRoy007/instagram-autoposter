@@ -664,6 +664,7 @@ FASHION_TRAVEL_AESTHETIC = [
     {
         "subtopic": "Outfit Ideas",
         "style": "editorial_outfit",
+        "photo_file": "assets/photos/linen_espresso.jpg",
         "location_or_tag": "CAPSULE WARDROBE  •  LOOK 01",
         "title": "Effortless Linen & Espresso Neutrals",
         "subtitle": "Relaxed cream linen shirt + tailored espresso trousers + minimal gold accents.",
@@ -672,11 +673,13 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Minimalist outfit idea with linen and espresso neutrals—a clean capsule wardrobe look for coffee runs.",
         "caption": "Quiet neutral tones never miss. Save this monochrome linen look for warm mornings.",
         "hashtags": f"#OutfitIdeas #CapsuleWardrobe #MinimalistFashion #NeutralStyle #AestheticFeed #MenswearInspo #CleanFitCheck #WarmNeutrals #OOTDIndia #EditorialStyle #FashionInspoDaily {BRAND_TAGS}",
-        "alt_text": "Warm beige and espresso minimalist fashion moodboard showing Effortless Linen and Espresso Neutrals outfit styling notes and four-tone color palette."
+        "alt_text": "Warm beige and espresso minimalist fashion portrait showing a cream linen button-down shirt and tailored espresso brown trousers in golden sunlight."
     },
     {
         "subtopic": "Travel Spots",
         "style": "travel_postcard",
+        "photo_file": "assets/photos/kyoto_lanterns.jpg",
+        "wiki_query": "Kyoto Higashiyama morning",
         "location_or_tag": "KYOTO, JAPAN  •  35.0116° N",
         "title": "6:30 AM Lantern Alleys Before Crowds",
         "subtitle": "Soft cedar facades, quiet stone lanes, and warm matcha steam in Higashiyama.",
@@ -685,11 +688,12 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Kyoto Japan travel aesthetic at 6:30 AM—early morning photography tips and bucket list spot.",
         "caption": "Early mornings turn famous streets into quiet cinema. Save Kyoto 6:30 AM to your travel bucket list.",
         "hashtags": f"#TravelAesthetic #KyotoJapan #SlowTravel #Wanderlust #FilmPhotography #BucketListTravel #JapanTrip #MorningLight #AestheticTravel #CohesiveFeed #TravelInspoDaily {BRAND_TAGS}",
-        "alt_text": "Warm film-toned travel aesthetic card for Kyoto Japan at 6:30 AM showing cedar and sage palette swatches."
+        "alt_text": "Early morning photograph of quiet lantern-lit wooden streets in Higashiyama Kyoto Japan with pagoda silhouette."
     },
     {
         "subtopic": "Lifestyle Aesthetic",
         "style": "aesthetic_moodboard",
+        "photo_file": "assets/photos/matcha_morning.jpg",
         "location_or_tag": "SUNDAY RESET  •  35MM FILM",
         "title": "Golden Hour Matcha & Analog Mornings",
         "subtitle": "Warm sunbeams across oak tables, linen curtains, and unhurried journal pages.",
@@ -698,11 +702,12 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Sunday reset aesthetic routine—golden hour matcha, journaling, and slow morning lifestyle inspiration.",
         "caption": "Slow Sundays hit different with warm sunlight and zero alarms. Save for your weekend reset.",
         "hashtags": f"#AestheticLifestyle #SundayReset #CozyVibes #WarmAesthetic #SlowLiving #MorningRitual #MatchaMorning #MinimalistLife #WarmFeedTheme #WeekendReset #AestheticMood {BRAND_TAGS}",
-        "alt_text": "Cream and olive lifestyle aesthetic moodboard titled Golden Hour Matcha and Analog Mornings with Sunday reset routine notes."
+        "alt_text": "Warm 35mm film photograph of a ceramic matcha cup beside an open linen journal on an oak table in morning sunlight."
     },
     {
         "subtopic": "Outfit Ideas",
         "style": "editorial_outfit",
+        "photo_file": "assets/photos/airport_fit.jpg",
         "location_or_tag": "AIRPORT FIT  •  LOOK 02",
         "title": "Long-Haul Comfort Meets Tailored Clean",
         "subtitle": "Oversized charcoal knit + wide-leg ivory joggers + retro cream sneakers.",
@@ -711,11 +716,13 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Clean airport travel outfit idea—comfortable 3-piece neutral layering that still looks sharp.",
         "caption": "Travel comfort doesn't have to look messy. Save this 3-piece airport uniform before your next flight.",
         "hashtags": f"#TravelOutfit #AirportStyle #MinimalStyle #StreetStyle #OOTD #AirportLook #NeutralOutfit #CleanAesthetic #TravelWardrobe #LayeringFit #StyleGuideDaily {BRAND_TAGS}",
-        "alt_text": "Minimalist grey and ivory airport outfit guide titled Long-Haul Comfort Meets Tailored Clean with layering notes."
+        "alt_text": "Minimalist airport outfit photograph showing an oversized charcoal knit sweater, ivory wide-leg trousers, cream sneakers, and carry-on luggage."
     },
     {
         "subtopic": "Travel Spots",
         "style": "travel_postcard",
+        "photo_file": "assets/photos/udaipur_sunset.jpg",
+        "wiki_query": "Udaipur Lake Pichola sunset",
         "location_or_tag": "UDAIPUR, INDIA  •  24.5854° N",
         "title": "Rooftop Palaces Glowing Over Lake Pichola",
         "subtitle": "Sandstone arches, warm brass lanterns, and serene reflections at dusk.",
@@ -724,11 +731,12 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Udaipur sunset travel aesthetic—best golden hour rooftop views overlooking Lake Pichola.",
         "caption": "Golden hour in Udaipur looks like an oil painting come to life. Save for your Rajasthan trip.",
         "hashtags": f"#Udaipur #IndiaTravel #HeritageTravel #SunsetViews #TravelPhotography #RajasthanDiaries #LakePichola #GoldenHourTravel #IncredibleIndia #AestheticSpots #TravelIndia {BRAND_TAGS}",
-        "alt_text": "Warm terracotta travel postcard card for Udaipur India at dusk showing sandstone and amber color swatches."
+        "alt_text": "Golden hour sunset photograph overlooking Lake Pichola and sandstone palaces in Udaipur Rajasthan India."
     },
     {
         "subtopic": "Outfit Ideas",
         "style": "editorial_outfit",
+        "photo_file": "assets/photos/trench_denim.jpg",
         "location_or_tag": "CITY COFFEE RUN  •  LOOK 03",
         "title": "Oversized Trench + Vintage Straight Denim",
         "subtitle": "Camel trench layered over crisp white tee, medium-wash denim & clean loafers.",
@@ -737,11 +745,13 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Classic camel trench coat and vintage denim outfit idea for effortless smart-casual style.",
         "caption": "A structured camel layer instantly elevates a plain white tee and jeans. Save this timeless combo.",
         "hashtags": f"#TrenchCoat #StreetFashion #ClassicStyle #OutfitInspo #EverydayStyle #SmartCasualFit #DenimOutfit #CamelCoat #MinimalWardrobe #FashionTips #LookbookDaily {BRAND_TAGS}",
-        "alt_text": "Camel and denim aesthetic fashion card titled Oversized Trench and Vintage Straight Denim with palette swatches."
+        "alt_text": "Street fashion photograph wearing an oversized camel trench coat over a white tee, straight denim jeans, and brown loafers."
     },
     {
         "subtopic": "Travel Spots",
         "style": "travel_postcard",
+        "photo_file": "assets/photos/amalfi_coast.jpg",
+        "wiki_query": "Positano Amalfi Coast",
         "location_or_tag": "AMALFI COAST  •  40.6333° N",
         "title": "Lemon Terraces & Late Afternoon Sea Breeze",
         "subtitle": "Sun-bleached stone stairs overlooking deep Mediterranean cobalt at 5 PM.",
@@ -750,11 +760,12 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Amalfi Coast summer travel inspiration—Positano sea views and warm Mediterranean aesthetic.",
         "caption": "Adding Positano stone steps & citrus shade straight to the summer travel moodboard.",
         "hashtags": f"#AmalfiCoast #ItalyTravel #TravelInspo #CoastalAesthetic #SummerVibes #Positano #EuropeTrip #MediterraneanMood #TravelBucketList #AestheticPhotography #WanderlustDaily {BRAND_TAGS}",
-        "alt_text": "Coastal blue and warm gold travel card for Amalfi Coast at golden hour."
+        "alt_text": "Coastal photograph of Positano cliffs and Mediterranean sea along the Amalfi Coast Italy in late afternoon sunlight."
     },
     {
         "subtopic": "Lifestyle Aesthetic",
         "style": "aesthetic_moodboard",
+        "photo_file": "assets/photos/lamp_desk.jpg",
         "location_or_tag": "DESK RITUAL  •  WARM MINIMAL",
         "title": "Warm Lamp Glow & Rainy Evening Workspace",
         "subtitle": "Amber desk lamp, ceramic pour-over mug, open notebook & quiet lo-fi focus.",
@@ -763,11 +774,12 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Cozy minimal desk setup inspiration—2700K warm lamp lighting for calm evening focus.",
         "caption": "Warm lighting changes your entire mood for deep evening reading or creative work.",
         "hashtags": f"#DeskSetup #AestheticWorkspace #WarmLighting #CozyEvening #MinimalDesk #StudySetup #WorkFromHomeVibes #WarmToneFeed #CreatorDesk #CozyAesthetic #CalmWorkspace {BRAND_TAGS}",
-        "alt_text": "Warm amber and espresso desk aesthetic card titled Warm Lamp Glow and Rainy Evening Workspace."
+        "alt_text": "Cozy evening oak workspace lit by a warm 2700K amber desk lamp beside an espresso cup, open notebook, and rainy window."
     },
     {
         "subtopic": "Outfit Ideas",
         "style": "editorial_outfit",
+        "photo_file": "assets/photos/all_black_fit.jpg",
         "location_or_tag": "EVENING DINNER  •  LOOK 04",
         "title": "Monochrome All-Black With Rich Texture",
         "subtitle": "Ribbed mock-neck knit + pleated wool trousers + structured leather crossbody.",
@@ -776,11 +788,13 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "All-black monochrome evening outfit idea—how to mix knit, wool, and leather textures.",
         "caption": "When wearing all black, mix knit, wool, and leather textures for instant editorial depth.",
         "hashtags": f"#AllBlackOutfit #MinimalistWardrobe #EveningStyle #FashionTips #Lookbook #MonochromeFit #DateNightOutfit #MensStyleInspo #CleanFashion #TextureStyling #OOTDNight {BRAND_TAGS}",
-        "alt_text": "Monochrome charcoal and black editorial outfit guide highlighting texture contrast."
+        "alt_text": "Evening street-style portrait in monochrome all-black ribbed knit mock-neck, pleated wool trousers, and leather crossbody bag."
     },
     {
         "subtopic": "Travel Spots",
         "style": "travel_postcard",
+        "photo_file": "assets/photos/swiss_alps.jpg",
+        "wiki_query": "Lauterbrunnen Switzerland valley",
         "location_or_tag": "SWISS ALPS  •  46.5472° N",
         "title": "Panoramic Train Windows Through Alpine Mist",
         "subtitle": "Pine valleys, glacial turquoise streams, and timber chalets from Lauterbrunnen.",
@@ -789,11 +803,12 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Swiss Alps scenic train travel guide—Lauterbrunnen valleys and mountain photography aesthetic.",
         "caption": "Some journeys are the destination itself. Save this scenic Swiss rail dream.",
         "hashtags": f"#SwissAlps #TrainTravel #MountainAesthetic #TravelGoals #NatureLovers #Lauterbrunnen #ScenicRail #TravelEurope #AlpineMood #BucketListSpot #TravelFilm {BRAND_TAGS}",
-        "alt_text": "Alpine pine and mist travel aesthetic card for Swiss Alps panoramic train journey."
+        "alt_text": "Scenic mountain valley photograph of Lauterbrunnen in the Swiss Alps with steep cliffs and green meadows."
     },
     {
         "subtopic": "Lifestyle Aesthetic",
         "style": "aesthetic_moodboard",
+        "photo_file": "assets/photos/feed_palette.jpg",
         "location_or_tag": "COLOR STORY  •  FEED THEME",
         "title": "How to Keep a Cohesive Feed Palette",
         "subtitle": "Pick 3 anchor tones (Cream, Warm Camel, Deep Espresso) and grade every photo to match.",
@@ -802,11 +817,12 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "How to make a cohesive Instagram feed theme—3-color palette and warm film editing guide.",
         "caption": "Visual consistency turns casual profile visitors into instant followers. Save this 3-tone formula.",
         "hashtags": f"#CohesiveFeed #InstagramAesthetic #ColorPalette #ContentCreator #FeedGoals #GridAesthetic #WarmPreset #InstagramGrowthTips #VisualBranding #CreatorTips #AestheticEdit {BRAND_TAGS}",
-        "alt_text": "Editorial color palette guide titled How to Keep a Cohesive Feed Palette showing Cream, Camel, and Espresso swatches."
+        "alt_text": "Warm sunlight flatlay on travertine stone showing a 35mm film camera, linen notebook, iced espresso, and neutral fabric swatches."
     },
     {
         "subtopic": "Outfit Ideas",
         "style": "editorial_outfit",
+        "photo_file": "assets/photos/sage_overshirt.jpg",
         "location_or_tag": "SUMMER BREEZE  •  LOOK 05",
         "title": "Sage Olive Overshirt + Off-White Chino",
         "subtitle": "Relaxed cotton overshirt layered over ecru tee with woven leather sandals.",
@@ -815,6 +831,6 @@ FASHION_TRAVEL_AESTHETIC = [
         "seo_first_line": "Sage green and off-white summer outfit idea—breathable weekend layering look.",
         "caption": "Sage olive and off-white is the cleanest warm-weather color pairing. Save for weekend outings.",
         "hashtags": f"#SummerOutfit #EarthyTones #MinimalFashion #OOTD #SageGreenFit #WeekendStyle #CasualChic #SummerWardrobe #CleanBoyStyle #OutfitInspoIndia #NeutralLook {BRAND_TAGS}",
-        "alt_text": "Sage olive and off-white fashion moodboard titled Sage Olive Overshirt and Off-White Chino."
+        "alt_text": "Editorial summer menswear photograph showing a sage olive cotton overshirt over an off-white tee and cream chinos."
     },
 ]

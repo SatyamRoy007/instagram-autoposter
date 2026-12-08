@@ -1,5 +1,6 @@
 credentials.json
 images/*.png
+assets/photos/wiki_*.jpg
 __pycache__/
 *.pyc
 .DS_Store

@@ -197,10 +197,12 @@ html_content = f"""<!DOCTYPE html>
 
               <div class="preview-box">
                 <img id="img_${{p.id}}" src="${{activeImg}}" alt="${{escapeHtml(p.topic)}}"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <div class="preview-placeholder" style="display:none;">
-                  Visual renders automatically on publish or via:<br>
-                  <code>python render_images.py --days ${{p.day_number}}</code>
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="preview-placeholder" style="display:none;flex-direction:column;gap:8px;width:100%;height:100%;padding:20px;text-align:left;background:linear-gradient(135deg,#181c28,#262d40);color:#f8fafc;">
+                  <span style="font-size:11px;font-weight:700;color:#f59e0b;letter-spacing:0.6px;">${{escapeHtml(p.pillar.toUpperCase())}} • ${{escapeHtml(p.subtopic)}}</span>
+                  <strong style="font-size:16px;line-height:1.3;">${{escapeHtml(p.topic)}}</strong>
+                  <span style="font-size:12px;color:#cbd5e1;">${{escapeHtml((p.render_data && (p.render_data.hook || p.render_data.quote || p.render_data.top_text || p.render_data.subtitle)) || '')}}</span>
+                  <span style="font-size:11px;color:#94a3b8;margin-top:auto;">Renders PNG automatically on publish • or run: <code>python render_images.py --days ${{p.day_number}}</code></span>
                 </div>
               </div>
 
