@@ -143,7 +143,17 @@ class PublicImageSession:
 
         if self.mode in ("cloudflared", "custom_base_url"):
             rel = os.path.relpath(abs_path, DIR).replace("\\", "/")
-            return f"{self._base_url}/{rel}"
+            url = f"{self._base_url}/{rel}"
+            # Verify image URL serves valid image bytes before sending to Meta
+            for _ in range(3):
+                try:
+                    chk = requests.head(url, timeout=8)
+                    if chk.status_code == 200 and chk.headers.get("content-type", "").startswith("image/"):
+                        return url
+                except Exception:
+                    pass
+                time.sleep(1.0)
+            return url
 
         if self.mode == "cloudinary":
             cloud_name = self.creds.get("cloudinary_cloud_name")

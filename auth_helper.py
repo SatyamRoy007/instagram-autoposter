@@ -98,9 +98,9 @@ def verify_credentials():
         print(f"[ERROR] Token verification failed: {json.dumps(data)}")
 
 
-def interactive_setup():
+def interactive_setup(system_user: bool = False):
     print("=" * 68)
-    print("INSTAGRAM GRAPH API SETUP WIZARD")
+    print("INSTAGRAM GRAPH API SETUP WIZARD (@ideleo007)")
     print("=" * 68)
     print("Prerequisites:")
     print("  - Instagram account switched to Business or Creator (linked to a FB Page)")
@@ -111,21 +111,41 @@ def interactive_setup():
     creds = load_existing()
     default_app_id = creds.get("app_id") or "40429074176737549"
     app_id = input(f"Meta App ID [{default_app_id}]: ").strip() or default_app_id
-    app_secret = input(f"Meta App Secret [{'*' * 6 if creds.get('app_secret') else ''}]: ").strip() or creds.get("app_secret", "")
-    short_token = input("Paste User Access Token (from Graph API Explorer): ").strip()
 
-    if not short_token:
-        print("Aborted: no token entered.")
-        return
+    if system_user:
+        print("\n[SYSTEM USER MODE] Paste your non-expiring Business System User token.")
+        final_token = input("Paste System User Access Token: ").strip()
+        if not final_token:
+            print("Aborted: no token entered.")
+            return
+        app_secret = creds.get("app_secret", "")
+    else:
+        app_secret = input(f"Meta App Secret [{'*' * 6 if creds.get('app_secret') else ''}]: ").strip() or creds.get("app_secret", "")
+        short_token = input("Paste User Access Token (or System User Token): ").strip()
+        if not short_token:
+            print("Aborted: no token entered.")
+            return
+        final_token = short_token
+        if app_id and app_secret:
+            try:
+                print("Exchanging for 60-day long-lived token (skipped if already non-expiring)...")
+                final_token = exchange_long_lived_token(app_id, app_secret, short_token)
+                print("[OK] Long-lived token acquired.")
+            except Exception as e:
+                print(f"[INFO] Keeping original token ({e}).")
 
-    final_token = short_token
-    if app_id and app_secret:
-        print("Exchanging for 60-day long-lived token...")
-        final_token = exchange_long_lived_token(app_id, app_secret, short_token)
-        print("[OK] Long-lived token acquired.")
+    default_ig_id = creds.get("ig_user_id") or "17841455263671828"
+    try:
+        print("Discovering linked Instagram Business Account...")
+        ig_user_id, handle = discover_ig_account(final_token)
+    except Exception as e:
+        print(f"[INFO] Auto-discovery skipped ({e}); verifying known IG ID {default_ig_id}...")
+        r = requests.get(f"{API_BASE}/{default_ig_id}", params={"fields": "id,username", "access_token": final_token}, timeout=20).json()
+        if "id" not in r:
+            raise RuntimeError(f"Could not access IG account {default_ig_id}: {json.dumps(r)}")
+        ig_user_id = r["id"]
+        handle = f"@{r.get('username', 'ideleo007')}"
 
-    print("Discovering linked Instagram Business Account...")
-    ig_user_id, handle = discover_ig_account(final_token)
     print(f"[OK] Found {handle} (ig_user_id={ig_user_id})")
 
     creds.update({
@@ -141,14 +161,15 @@ def interactive_setup():
     with open(CREDS_FILE, "w", encoding="utf-8") as f:
         json.dump(creds, f, indent=2)
     print(f"\nSaved credentials to {CREDS_FILE}")
-    print("Next step: run `python publish_to_instagram.py --dry-run` or `python build_standalone_dashboard.py`.")
+    print("Remember to update GitHub Secret IG_ACCESS_TOKEN on SatyamRoy007/instagram-autoposter!")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", action="store_true", help="Verify existing credentials.json")
+    parser.add_argument("--system-user", action="store_true", help="Save a non-expiring Meta Business System User token")
     args = parser.parse_args()
     if args.verify:
         verify_credentials()
     else:
-        interactive_setup()
+        interactive_setup(system_user=args.system_user)
