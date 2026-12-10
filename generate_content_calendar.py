@@ -1,7 +1,7 @@
 """
-Instagram Content Calendar Generator for @ideleo007
---------------------------------------------------
-Generates 1 Full Year (365 days x 8 posts/day = 2,920 posts) at 8 distinct daily times (IST):
+Instagram Content Calendar Generator for @ideleo007 (SEO & Viral Reach Edition)
+------------------------------------------------------------------------------
+Generates 1 Full Year (365 days x 8 posts/day = 2,920 posts) at 8 distinct times (IST):
   Slot 1 - 09:00 AM : Educational Carousels (8 slides)
   Slot 2 - 11:00 AM : Quotes & Motivation
   Slot 3 - 01:00 PM : Memes & Relatable Humor
@@ -11,7 +11,11 @@ Generates 1 Full Year (365 days x 8 posts/day = 2,920 posts) at 8 distinct daily
   Slot 7 - 08:30 PM : Memes & Relatable Humor
   Slot 8 - 10:00 PM : Fashion, Travel & Aesthetic
 
-Total per topic: 730 posts each (2/day x 365 days) = 2,920 posts.
+SEO & Anti-Spam Design:
+  - Search-indexed first line with high-intent keywords (India 18-30 & global)
+  - Clean, non-truncated titles (no 'Vol. 2' or '...' cutoffs)
+  - Rotating opening angles, CTAs & 9 laser-targeted hashtags (2 broad + 4 niche + 2 low-comp + 1 branded)
+  - Keyword-rich alt_text for Instagram Search & accessibility
 """
 
 import argparse
@@ -44,17 +48,150 @@ DAILY_SCHEDULE = [
     (8, "10:00 PM", "22:00", "fashion_travel_aesthetic", "s8"),
 ]
 
+# High-signal rotating 9-tag pools per subtopic (avoids repetitive spam patterns)
+TAG_POOLS = {
+    "Finance Tips": [
+        "#PersonalFinance #MoneyTips #FinanceTipsIndia #InvestingForBeginners #WealthBuilding #SalaryManagement #SIPInvesting #SmartMoneyHabits #iDeLeo007",
+        "#FinancialLiteracy #MoneyManagement #YoungInvestorsIndia #BudgetingTips #CompoundInterest #CreditScoreIndia #SaveMoneySmart #WealthMindset #iDeLeoDaily",
+        "#PersonalFinanceIndia #MoneyHabitsInYour20s #FinancialFreedom #MutualFundsIndia #EmergencyFund #SmartSpending #AdultingFinance #MoneyNotes #iDeLeo007",
+    ],
+    "Study Notes": [
+        "#StudyTips #ActiveRecall #ExamPrepIndia #StudentProductivity #StudyNotes #SpacedRepetition #StudySmart #CollegeLifeIndia #iDeLeo007",
+        "#StudyMotivation #FinalsPrep #DeepWork #FocusHacks #StudentSuccess #NoteTakingTips #ExamStrategy #StudySystems #iDeLeoDaily",
+        "#CollegeTips #ProductivityForStudents #MemoryHacks #ExamSeason #SmartStudying #TimeManagement #StudyRoutine #AcademicGrowth #iDeLeo007",
+    ],
+    "Career Advice": [
+        "#CareerAdvice #JobSearchIndia #ResumeTips #CareerGrowth #InterviewPrep #FreshersJobs #SalaryNegotiation #PersonalBranding #iDeLeo007",
+        "#CareerTips #ATSResume #LinkedInNetworking #JobHuntTips #CorporateGrowth #FirstJobTips #ColdDMTemplate #WorkAdvice #iDeLeoDaily",
+        "#ProfessionalGrowth #JobSwitchIndia #PortfolioTips #WorkplaceSuccess #CareerPlaybook #NetworkingSkills #OfferNegotiation #SkillBuilding #iDeLeo007",
+    ],
+    "Tech Tricks": [
+        "#TechTips #ProductivityHacks #AITools #WorkSmarter #ShortcutKeys #PromptEngineering #DigitalSkills #UsefulWebsites #iDeLeo007",
+        "#TechTricks #AutomationTips #FreeWebsites #WorkflowHacks #CodingForBeginners #KeyboardShortcuts #SmartWork #TechFindsIndia #iDeLeoDaily",
+        "#DigitalProductivity #LearnTech #AICheatingSheet #GoogleSearchTricks #CreatorTools #StudentTech #EfficiencyHacks #TechNotes #iDeLeo007",
+    ],
+    "5 Mistakes to Avoid": [
+        "#SelfImprovement #ProductivityTips #HealthyHabits #CareerMistakes #PersonalGrowth #MorningRoutine #CommunicationSkills #LifeLessons #iDeLeo007",
+        "#MindsetUpgrade #HabitBuilding #DailyHabits #LearnToCode #WorkplaceWisdom #ConfidenceTips #FocusMatters #MistakesToAvoid #iDeLeoDaily",
+        "#GrowthMindset #SoftSkillsIndia #TimeManagement #BurnoutPrevention #SmartChoices #SelfDevelopment #DailyChecklist #BetterEveryDay #iDeLeo007",
+    ],
+    "Mindset": [
+        "#MindsetQuotes #GrowthMindset #DailyMotivation #SelfGrowth #MentalClarity #InnerPeace #OvercomingFear #MindsetShift #iDeLeo007",
+        "#PositiveMindset #SelfWorth #Perspective #QuietConfidence #EmotionalResilience #MindfulnessDaily #CompareLess #PersonalEvolution #iDeLeoDaily",
+        "#WisdomQuotes #SelfRespect #FocusOnYourself #HealingMindset #CalmMind #DailyReminder #MindsetMatters #GrowthQuotes #iDeLeo007",
+    ],
+    "Motivation": [
+        "#MotivationDaily #DisciplineOverMotivation #ConsistencyIsKey #SuccessMindset #GoalSetting #KeepGoing #HabitBuilding #FocusOnGoals #iDeLeo007",
+        "#DailyInspiration #QuietGrind #HardWorkPaysOff #SelfMastery #FutureYou #StartNow #ActionTaker #MotivationIndia #iDeLeoDaily",
+        "#DailyQuote #StayConsistent #ProcessOverOutcome #CreativeMindset #BeBrave #DailyFocus #WorkEthic #DreamAndBuild #iDeLeo007",
+    ],
+    "Relationships": [
+        "#RelationshipQuotes #HealthyLove #EmotionalMaturity #HealthyBoundaries #PeaceOfMind #RelationshipAdvice #GreenFlags #MindfulLove #iDeLeo007",
+        "#LoveAndPeace #CommunicationSkills #RealFriends #LoyaltyMatters #SelfLoveDaily #RelationshipWisdom #Standards #CircleOfTrust #iDeLeoDaily",
+        "#EmotionalSafety #ActionsSpeakLouder #ProtectYourPeace #DatingAdvice #FriendshipGoals #HealthyCircle #RespectYourself #Connection #iDeLeo007",
+    ],
+    "Work Life": [
+        "#WorkMemes #CorporateHumor #OfficeLife #WFHMemes #RelatableWork #CorporateIndia #MeetingHumor #9to5Life #iDeLeo007",
+        "#OfficeMemes #WorkBestie #SlackHumor #FridayVibes #TechHumor #EmailMemes #CorporateSurvival #DailyLaughs #iDeLeoDaily",
+        "#RelatableMemes #WorkHumor #MondayMood #RemoteWorkLife #DeveloperHumor #JobHumor #OfficeComedy #FunnyPosts #iDeLeo007",
+    ],
+    "College & Exams": [
+        "#CollegeMemes #ExamSeason #StudentHumor #UniLife #CollegeLifeIndia #ExamMemes #Procrastination #StudyMemes #iDeLeo007",
+        "#StudentProblems #GroupProjectMemes #FinalsHumor #EngineeringMemes #SemesterArc #CampusHumor #BackToCollege #RelatableStudent #iDeLeoDaily",
+        "#UniversityHumor #ExamWeek #CollegeFriends #NightBeforeExam #StudyStruggles #FunnyStudent #DailyMemes #StudentLifeIndia #iDeLeo007",
+    ],
+    "Everyday Life": [
+        "#RelatableMemes #EverydayHumor #FunnyMemes #DailyLaughs #IntrovertHumor #TextingMemes #SleepSchedule #IndianMemes #iDeLeo007",
+        "#MemesDaily #AdultingHumor #ShoppingMath #LateNightThoughts #AlarmMemes #RelatableContent #ComedyPosts #TagAFriend #iDeLeoDaily",
+        "#RelatableAF #FunnyTweets #MidnightSnack #BadTexter #WeekendMood #DailyHumor #LifeMemes #ShareThisMeme #iDeLeo007",
+    ],
+    "Relationships_meme": [
+        "#RelationshipMemes #BestFriendMemes #ReelShare #LoveLanguage #CoupleHumor #BestieVibes #DMMemes #RelatableMemes #iDeLeo007",
+        "#DatingHumor #FoodieMemes #TagSomeone #FriendMemes #DinnerLoop #WeekendPlans #ComedyDaily #BestFriendsForever #iDeLeoDaily",
+    ],
+    "Outfit Ideas": [
+        "#OutfitIdeas #CapsuleWardrobe #MinimalistFashion #NeutralStyle #OOTDIndia #CleanFitCheck #StreetStyle #MenswearInspo #iDeLeo007",
+        "#MinimalStyle #EffortlessStyle #WarmNeutrals #SmartCasualFit #LookbookDaily #EverydayStyle #FashionInspo #TimelessWardrobe #iDeLeoDaily",
+        "#AestheticOutfit #TravelOutfit #MonochromeStyle #EarthyTones #LayeringGuide #CleanAesthetic #WardrobeStaples #StyleTips #iDeLeo007",
+    ],
+    "Travel Spots": [
+        "#TravelAesthetic #SlowTravel #BucketListTravel #FilmPhotography #Wanderlust #GoldenHourTravel #AestheticTravel #TravelInspo #iDeLeo007",
+        "#TravelPhotography #ScenicDestinations #MorningLight #TravelIndia #WorldTravel #CohesiveFeed #TravelDiaries #ExploreMore #iDeLeoDaily",
+        "#HiddenGems #TravelGoals #Portra400Tone #ArchitectureTravel #MountainViews #CoastalAesthetic #TravelMoodboard #DreamTrip #iDeLeo007",
+    ],
+    "Lifestyle Aesthetic": [
+        "#AestheticLifestyle #SlowLiving #SundayReset #CozyVibes #WarmAesthetic #MinimalistLife #MorningRitual #CohesiveFeed #iDeLeo007",
+        "#DeskSetup #WarmLighting #MatchaMorning #AnalogMornings #CozyEvening #FeedGoals #CreatorAesthetic #IntentionalLiving #iDeLeoDaily",
+        "#WarmToneFeed #LifestyleInspo #ColorPalette #MinimalDesk #CalmMornings #VisualBranding #35mmFilmVibe #WeekendReset #iDeLeo007",
+    ],
+}
+
+CAROUSEL_ANGLES = [
+    "Save this guide",
+    "Practical breakdown",
+    "Step-by-step playbook",
+    "Quick reminder",
+    "Bookmark for later",
+    "2026 checklist",
+]
+
+QUOTE_TITLES = [
+    "Start Before You Feel Ready",
+    "Quiet Consistency Wins",
+    "Choose Emotional Safety",
+    "Stop Shrinking Yourself",
+    "Stay Consistent on Hard Days",
+    "Listen Without Defending",
+    "Never Compare Your Timeline",
+    "Discipline Over Instant Comfort",
+    "Protect Your True Circle",
+    "Rejection Is Redirection",
+    "Boundaries Teach Respect",
+    "Rest Is Part of Work",
+    "Stop Fearing Judgment",
+    "Effort Shows the Truth",
+    "Protect Your Inner Peace",
+    "Romanticize the Quiet Work",
+]
+
+MEME_TITLES = [
+    "45-Minute Meeting vs 2-Line Slack",
+    "5 AM Study Plan vs 8:42 AM Reality",
+    "Opening the Fridge 4 Times at 2 AM",
+    "Sending 14 Reels Is My Love Language",
+    "Easy Lecture Slides vs Impossible Exam",
+    "Monday 9 AM vs Friday 4:58 PM Ping",
+    "Replying in Your Head and Forgetting",
+    "'Anywhere Is Fine' Dinner Loop",
+    "Snoozing 6 Alarms in My Sleep",
+    "College Group Project Math",
+    "Corporate Email Polite Translation",
+    "Online Cart Shipping Fee Math",
+    "Quick 5-Minute Call That Lasts 47 Min",
+    "Week 1 vs Week 11 of the Semester",
+]
+
+
+def _pick_tags(subtopic: str, pillar_key: str, edition: int) -> str:
+    key = "Relationships_meme" if (pillar_key == "memes_humor" and subtopic == "Relationships") else subtopic
+    pool = TAG_POOLS.get(key, [f"#DailyInspo #ExplorePage #IndiaCreators #ContentDaily #iDeLeo007"])
+    return pool[(edition - 1) % len(pool)]
+
 
 def build_carousel_post(item: dict, post_id: str, day_num: int, date_str: str, slot_num: int, time_str: str, time_24: str, edition: int) -> dict:
+    angle = CAROUSEL_ANGLES[(edition - 1) % len(CAROUSEL_ANGLES)]
+    tags = _pick_tags(item["subtopic"], "educational_carousel", edition)
     bullets = "\n".join(f"{i}. {title}: {body}" for i, (title, body) in enumerate(item["slides"], 1))
+    seo_line = item["seo_first_line"] if edition == 1 else f"[{angle}] {item['seo_first_line']}"
     caption = (
-        f"{item['seo_first_line']}\n\n"
+        f"{seo_line}\n\n"
         f"{item['hook']}\n\n"
         f"{bullets}\n\n"
         f"Which point hit closest (1–5)? Drop it below 👇\n\n"
         f"👉 {item['cta']}\n\n"
-        f"{item['hashtags']}"
+        f"{tags}"
     )
+    clean_title = item["title"] if edition == 1 else f"{item['title']} — {angle}"
     return {
         "id": post_id,
         "day_number": day_num,
@@ -68,9 +205,9 @@ def build_carousel_post(item: dict, post_id: str, day_num: int, date_str: str, s
         "pillar": "Educational Carousels",
         "subtopic": item["subtopic"],
         "media_type": "CAROUSEL",
-        "topic": item["title"] if edition == 1 else f"{item['title']} (Vol. {edition})",
+        "topic": clean_title,
         "caption": caption,
-        "hashtags": item["hashtags"],
+        "hashtags": tags,
         "alt_text": item["alt_text"],
         "render_data": {
             "accent": item["accent"],
@@ -85,15 +222,23 @@ def build_carousel_post(item: dict, post_id: str, day_num: int, date_str: str, s
     }
 
 
-def build_quote_post(item: dict, post_id: str, day_num: int, date_str: str, slot_num: int, time_str: str, time_24: str, edition: int) -> dict:
+def build_quote_post(item: dict, idx: int, post_id: str, day_num: int, date_str: str, slot_num: int, time_str: str, time_24: str, edition: int) -> dict:
     themes = ["warm_paper", "midnight_gold", "sage_linen", "terracotta"]
     theme = item["theme"] if edition == 1 else themes[(themes.index(item["theme"]) + edition - 1) % len(themes)]
+    tags = _pick_tags(item["subtopic"], "quotes_motivation", edition)
+    base_title = QUOTE_TITLES[idx % len(QUOTE_TITLES)]
+    quote_ctas = [
+        "Save this for tough days & follow @ideleo007 for daily clarity.",
+        "Share to your Story if someone needs this reminder today — follow @ideleo007.",
+        "Bookmark this mindset note & follow @ideleo007 for daily inspiration.",
+    ]
+    cta = quote_ctas[(edition - 1) % len(quote_ctas)]
     caption = (
         f"{item['seo_first_line']}\n\n"
         f"\"{item['quote']}\"\n\n"
         f"{item['sub_caption']}\n\n"
-        f"Save this for tough days & follow @ideleo007 for daily clarity.\n\n"
-        f"{item['hashtags']}"
+        f"{cta}\n\n"
+        f"{tags}"
     )
     return {
         "id": post_id,
@@ -108,9 +253,9 @@ def build_quote_post(item: dict, post_id: str, day_num: int, date_str: str, slot
         "pillar": "Quotes & Motivation",
         "subtopic": item["subtopic"],
         "media_type": "IMAGE",
-        "topic": f"{item['subtopic']}: {item['quote'][:58]}...",
+        "topic": f"{base_title} | {item['subtopic']} Quote",
         "caption": caption,
-        "hashtags": item["hashtags"],
+        "hashtags": tags,
         "alt_text": item["alt_text"],
         "render_data": {
             "subtopic": item["subtopic"],
@@ -124,14 +269,21 @@ def build_quote_post(item: dict, post_id: str, day_num: int, date_str: str, slot
     }
 
 
-def build_meme_post(item: dict, post_id: str, day_num: int, date_str: str, slot_num: int, time_str: str, time_24: str, edition: int) -> dict:
+def build_meme_post(item: dict, idx: int, post_id: str, day_num: int, date_str: str, slot_num: int, time_str: str, time_24: str, edition: int) -> dict:
+    tags = _pick_tags(item["subtopic"], "memes_humor", edition)
+    base_title = MEME_TITLES[idx % len(MEME_TITLES)]
+    meme_ctas = [
+        "Send to 1 friend who relates & follow @ideleo007 for daily laughs.",
+        "Tag your friend in the comments 😂 Follow @ideleo007 for relatable humor.",
+        "Share this to your Story if this happened to you this week — @ideleo007.",
+    ]
+    cta = meme_ctas[(edition - 1) % len(meme_ctas)]
     caption = (
         f"{item['seo_first_line']}\n\n"
         f"{item['caption']}\n\n"
-        f"Send to 1 friend who needs to see this & follow @ideleo007 for daily laughs.\n\n"
-        f"{item['hashtags']}"
+        f"{cta}\n\n"
+        f"{tags}"
     )
-    title_preview = item.get("top_text") or f"{item.get('left_label', '')} vs {item.get('right_label', '')}"
     return {
         "id": post_id,
         "day_number": day_num,
@@ -145,9 +297,9 @@ def build_meme_post(item: dict, post_id: str, day_num: int, date_str: str, slot_
         "pillar": "Memes & Relatable Humor",
         "subtopic": item["subtopic"],
         "media_type": "IMAGE",
-        "topic": f"{item['subtopic']}: {title_preview[:56]}",
+        "topic": f"{base_title} | {item['subtopic']}",
         "caption": caption,
-        "hashtags": item["hashtags"],
+        "hashtags": tags,
         "alt_text": item["alt_text"],
         "render_data": {
             **item,
@@ -158,12 +310,19 @@ def build_meme_post(item: dict, post_id: str, day_num: int, date_str: str, slot_
 
 
 def build_aesthetic_post(item: dict, post_id: str, day_num: int, date_str: str, slot_num: int, time_str: str, time_24: str, edition: int) -> dict:
+    tags = _pick_tags(item["subtopic"], "fashion_travel_aesthetic", edition)
+    aes_ctas = [
+        "Save this inspo & follow @ideleo007 for cohesive daily aesthetics.",
+        "Bookmark for your moodboard & follow @ideleo007 for outfits and travel.",
+        "Save this look & follow @ideleo007 for warm-film feed curation.",
+    ]
+    cta = aes_ctas[(edition - 1) % len(aes_ctas)]
     caption = (
         f"{item['seo_first_line']}\n\n"
         f"{item['caption']}\n\n"
         f"Feed Palette: {' • '.join(item['notes'])}\n"
-        f"Save this inspo & follow @ideleo007 for cohesive daily aesthetics.\n\n"
-        f"{item['hashtags']}"
+        f"{cta}\n\n"
+        f"{tags}"
     )
     return {
         "id": post_id,
@@ -178,9 +337,9 @@ def build_aesthetic_post(item: dict, post_id: str, day_num: int, date_str: str, 
         "pillar": "Fashion, Travel & Aesthetic",
         "subtopic": item["subtopic"],
         "media_type": "IMAGE",
-        "topic": item["title"] if edition == 1 else f"{item['title']} (Edit {edition})",
+        "topic": f"{item['title']} | {item['subtopic']}",
         "caption": caption,
-        "hashtags": item["hashtags"],
+        "hashtags": tags,
         "alt_text": item["alt_text"],
         "render_data": {
             **item,
@@ -214,13 +373,15 @@ def generate_calendar(start_date_str: str, total_days: int) -> list:
                 ed = (idx // len(EDUCATIONAL_CAROUSELS)) + 1
                 posts.append(build_carousel_post(item, post_id, day_num, date_str, slot_num, time_str, time_24, ed))
             elif pillar_key == "quotes_motivation":
-                item = QUOTES_MOTIVATION[idx % len(QUOTES_MOTIVATION)]
+                q_idx = idx % len(QUOTES_MOTIVATION)
+                item = QUOTES_MOTIVATION[q_idx]
                 ed = (idx // len(QUOTES_MOTIVATION)) + 1
-                posts.append(build_quote_post(item, post_id, day_num, date_str, slot_num, time_str, time_24, ed))
+                posts.append(build_quote_post(item, q_idx, post_id, day_num, date_str, slot_num, time_str, time_24, ed))
             elif pillar_key == "memes_humor":
-                item = MEMES_HUMOR[idx % len(MEMES_HUMOR)]
+                m_idx = idx % len(MEMES_HUMOR)
+                item = MEMES_HUMOR[m_idx]
                 ed = (idx // len(MEMES_HUMOR)) + 1
-                posts.append(build_meme_post(item, post_id, day_num, date_str, slot_num, time_str, time_24, ed))
+                posts.append(build_meme_post(item, m_idx, post_id, day_num, date_str, slot_num, time_str, time_24, ed))
             else:
                 item = FASHION_TRAVEL_AESTHETIC[idx % len(FASHION_TRAVEL_AESTHETIC)]
                 ed = (idx // len(FASHION_TRAVEL_AESTHETIC)) + 1
