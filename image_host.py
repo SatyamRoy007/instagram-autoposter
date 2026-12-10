@@ -121,8 +121,17 @@ class PublicImageSession:
             match = pattern.search(line)
             if match:
                 self._base_url = match.group(0).rstrip("/")
-                # Give DNS a brief moment to propagate
-                time.sleep(2.0)
+                # Actively wait until the trycloudflare hostname resolves and serves HTTP 200
+                probe_url = f"{self._base_url}/requirements.txt"
+                probe_deadline = time.time() + 20
+                while time.time() < probe_deadline:
+                    try:
+                        pr = requests.get(probe_url, timeout=4)
+                        if pr.status_code == 200:
+                            return
+                    except Exception:
+                        pass
+                    time.sleep(1.0)
                 return
 
         raise RuntimeError("Timed out waiting for cloudflared Quick Tunnel public URL.")

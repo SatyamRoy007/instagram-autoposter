@@ -57,6 +57,15 @@ def load_credentials() -> dict:
     creds["ig_user_id"] = os.environ.get("IG_USER_ID") or creds.get("ig_user_id", "")
     creds["ig_handle"] = os.environ.get("IG_HANDLE") or creds.get("ig_handle") or DEFAULT_HANDLE
     creds["api_base"] = (creds.get("api_base") or DEFAULT_API_BASE).rstrip("/")
+    creds["cloudinary_cloud_name"] = os.environ.get("CLOUDINARY_CLOUD_NAME") or creds.get("cloudinary_cloud_name", "")
+    creds["cloudinary_upload_preset"] = os.environ.get("CLOUDINARY_UPLOAD_PRESET") or creds.get("cloudinary_upload_preset", "")
+    creds["imgbb_api_key"] = os.environ.get("IMGBB_API_KEY") or creds.get("imgbb_api_key", "")
+    if os.environ.get("IG_IMAGE_HOST"):
+        creds["image_host"] = os.environ["IG_IMAGE_HOST"]
+    elif creds["cloudinary_cloud_name"] and creds["cloudinary_upload_preset"]:
+        creds["image_host"] = "cloudinary"
+    elif creds["imgbb_api_key"]:
+        creds["image_host"] = "imgbb"
     return creds
 
 
@@ -265,8 +274,9 @@ def main():
 
     if not creds["access_token"] or not creds["ig_user_id"]:
         log("[SETUP REQUIRED] Missing 'access_token' or 'ig_user_id' in credentials.json. Run auth_helper.py first.")
-        return
+        sys.exit(1)
 
+    had_error = False
     with PublicImageSession(creds) as host:
         for i, post in enumerate(batch):
             local_paths = rendered_map[post["id"]]
@@ -295,7 +305,7 @@ def main():
                 log(f"Published live to Instagram! Media ID: {res.get('id')}")
                 save_history({
                     "id": post["id"],
-                    "published_at": datetime.now().isoformat(),
+                    "published_at": datetime.now(IST).isoformat(),
                     "ig_user_id": creds["ig_user_id"],
                     "pillar": post["pillar"],
                     "media_type": post["media_type"],
@@ -304,10 +314,14 @@ def main():
                     "response": res,
                 })
             except Exception as exc:
+                had_error = True
                 log(f"Failed to publish {post['id']}: {exc}")
 
             if i < len(batch) - 1:
                 time.sleep(5)
+
+    if had_error:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
