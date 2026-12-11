@@ -277,3 +277,12 @@
 [2026-12-11 13:39:20 IST] Topic: Replying in Your Head and Forgetting | Everyday Life
 [2026-12-11 13:39:20 IST] Files: ig_d004_s3.png
 [2026-12-11 13:39:20 IST] Caption preview: Relatable texting and introvert humor meme about replying in your head and forgetting to send.  If I didn't text back, just know we had a fu...
+[2026-12-12 01:30:17 IST] ====================================================================
+[2026-12-12 01:30:17 IST] Starting Instagram Batch: 1 post(s) | Slot: Slot 1 (09:00 AM) | Day 5
+[2026-12-12 01:30:17 IST] -------------------------------------------------------
+[2026-12-12 01:30:17 IST] [Educational Carousels] ID=ig_d005_s1 | Type=CAROUSEL | Slides=8
+[2026-12-12 01:30:17 IST] Topic: Credit Score Explained In 60 Seconds
+[2026-12-12 01:30:17 IST] Files: ig_d005_s1_slide_1.png, ig_d005_s1_slide_2.png, ig_d005_s1_slide_3.png, ig_d005_s1_slide_4.png, ig_d005_s1_slide_5.png, ig_d005_s1_slide_6.png, ig_d005_s1_slide_7.png, ig_d005_s1_slide_8.png
+[2026-12-12 01:30:17 IST] Caption preview: How credit scores actually work—5 simple rules to build a 780+ CIBIL or credit score in your 20s.  5 levers control every loan rate you get....
+[2026-12-12 01:30:45 IST] Publishing ig_d005_s1 (CAROUSEL) via cloudflared...
+[2026-12-12 01:30:45 IST] Failed to publish ig_d005_s1: Carousel slide 1 container failed: {"error": {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "code": 190, "type": "OAuthException", "error_subcode": 460, "fbtrace_id": "AxZiINtsGiwcQ0kafcXAN-I"}}
