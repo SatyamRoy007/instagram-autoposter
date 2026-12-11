@@ -254,3 +254,12 @@
 [2026-12-11 10:57:29 IST] Topic: Never Compare Your Timeline | Mindset Quote
 [2026-12-11 10:57:29 IST] Files: ig_d004_s2.png
 [2026-12-11 10:57:29 IST] Caption preview: Anti-comparison mindset quote to stop overthinking your timeline and trust your own pace.  "Don't compare your Chapter 2 to someone else's C...
+[2026-12-11 12:13:47 IST] ====================================================================
+[2026-12-11 12:13:47 IST] Starting Instagram Batch: 1 post(s) | Slot: Slot 3 (01:00 PM) | Day 4
+[2026-12-11 12:13:47 IST] -------------------------------------------------------
+[2026-12-11 12:13:47 IST] [Memes & Relatable Humor] ID=ig_d004_s3 | Type=IMAGE | Slides=1
+[2026-12-11 12:13:47 IST] Topic: Replying in Your Head and Forgetting | Everyday Life
+[2026-12-11 12:13:47 IST] Files: ig_d004_s3.png
+[2026-12-11 12:13:47 IST] Caption preview: Relatable texting and introvert humor meme about replying in your head and forgetting to send.  If I didn't text back, just know we had a fu...
+[2026-12-11 12:13:53 IST] Publishing ig_d004_s3 (IMAGE) via cloudflared...
+[2026-12-11 12:13:54 IST] Failed to publish ig_d004_s3: Media container creation failed: {"error": {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "code": 190, "type": "OAuthException", "error_subcode": 460, "fbtrace_id": "AneNCPSGwcJ3NdYWbnyf1Hj"}}
