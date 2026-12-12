@@ -311,3 +311,12 @@
 [2026-12-12 08:17:08 IST] Topic: Credit Score Explained In 60 Seconds
 [2026-12-12 08:17:08 IST] Files: ig_d005_s1_slide_1.png, ig_d005_s1_slide_2.png, ig_d005_s1_slide_3.png, ig_d005_s1_slide_4.png, ig_d005_s1_slide_5.png, ig_d005_s1_slide_6.png, ig_d005_s1_slide_7.png, ig_d005_s1_slide_8.png
 [2026-12-12 08:17:08 IST] Caption preview: How credit scores actually work—5 simple rules to build a 780+ CIBIL or credit score in your 20s.  5 levers control every loan rate you get....
+[2026-12-12 10:49:40 IST] ====================================================================
+[2026-12-12 10:49:40 IST] Starting Instagram Batch: 1 post(s) | Slot: Slot 2 (11:00 AM) | Day 5
+[2026-12-12 10:49:40 IST] -------------------------------------------------------
+[2026-12-12 10:49:40 IST] [Quotes & Motivation] ID=ig_d005_s2 | Type=IMAGE | Slides=1
+[2026-12-12 10:49:40 IST] Topic: Protect Your True Circle | Relationships Quote
+[2026-12-12 10:49:40 IST] Files: ig_d005_s2.png
+[2026-12-12 10:49:40 IST] Caption preview: Friendship and loyalty quote—notice who genuinely supports your growth without hidden motives.  "Pay attention to who celebrates your wins w...
+[2026-12-12 10:49:45 IST] Publishing ig_d005_s2 (IMAGE) via cloudflared...
+[2026-12-12 10:49:46 IST] Failed to publish ig_d005_s2: Media container creation failed: {"error": {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "code": 190, "type": "OAuthException", "error_subcode": 460, "fbtrace_id": "AG3OZx7gg-8p7F7oD0klmPt"}}
